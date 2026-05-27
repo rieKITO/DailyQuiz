@@ -23,9 +23,16 @@ struct FiltersView: View {
     private var showDifficultySheet = false
     
     // MARK: - Init Properties
-    
+
     var onContinue: () -> Void
-    
+
+    // MARK: - Computed Properties
+
+    // Продолжить можно, только когда выбраны и тема, и сложность.
+    private var canContinue: Bool {
+        quizViewModel.filters.category != nil && quizViewModel.filters.difficulty != nil
+    }
+
     // MARK: - Body
     
     var body: some View {
@@ -133,10 +140,11 @@ private extension FiltersView {
         } label: {
             RoundedRectangleButton(
                 text: "ДАЛЕЕ",
-                textColor: quizViewModel.filters.category == nil && quizViewModel.filters.difficulty == nil ? Color.appThemeColors.lightGray : Color.appThemeColors.white,
-                backgroundColor: quizViewModel.filters.category == nil && quizViewModel.filters.difficulty == nil ? Color.appThemeColors.gray : Color.appThemeColors.moodyBlue
+                textColor: canContinue ? Color.appThemeColors.white : Color.appThemeColors.lightGray,
+                backgroundColor: canContinue ? Color.appThemeColors.moodyBlue : Color.appThemeColors.gray
             )
         }
+        .disabled(!canContinue)
     }
     
 }

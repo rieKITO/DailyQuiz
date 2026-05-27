@@ -44,8 +44,10 @@ final class QuizViewModel: ObservableObject {
     private var answeredQuestions: [AnsweredQuestion] = []
     
     // MARK: - Services
-    
-    private let quizDataService = QuizDataService()
+
+    // Викторины берутся из локальных моков (MockQuizDataService).
+    // Сетевой QuizDataService оставлен в проекте, но не используется.
+    private let quizDataService = MockQuizDataService()
     
     private var cancellables = Set<AnyCancellable>()
     
